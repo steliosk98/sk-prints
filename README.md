@@ -1,6 +1,6 @@
 # SK Prints
 
-[Visit the portfolio](https://steliosk98.github.io/)
+[Visit the portfolio](https://steliosk98.github.io/sk-prints/)
 
 Stelios Kiliaris’s custom 3D printing portfolio. GitHub Pages serves the root of `main`. The site uses static HTML, CSS, JavaScript and locally hosted fonts. The interactive trefoil is drawn in WebGL 2 and has a static fallback.
 
