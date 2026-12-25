@@ -6,7 +6,19 @@
   "dimensionLabel": "Assembled",
   "notes": "Print at 100% in the supplied orientations. For PETG, start with 0.20 mm layers and gyroid infill. Use 6 walls and 60% infill for the sideways clip, and 4 walls and 20% infill for the upright cradle.",
   "assembly": "Align the three tabs on the clip with the socket on the back of the cradle. Push the parts together, turn the cradle 45° clockwise as viewed from the front, then pull it gently forward to seat the tabs.",
-  "status": "V4 prototype · Dashboard fit and twist-lock retention still need physical testing.",
+  "status": "V4 prototype · Shown installed in a Yaris. Twist-lock retention under driving conditions remains unverified.",
+  "photos": [
+    {
+      "file": "in-use-front.jpg",
+      "label": "In use · Front view",
+      "alt": "An unfolded phone rests in the blue cradle below the Yaris center vents, with a charging cable connected."
+    },
+    {
+      "file": "in-use-side.jpg",
+      "label": "In use · Side view",
+      "alt": "Side view of the blue clip gripping the dashboard shelf and angling the phone toward the driver."
+    }
+  ],
   "renders": ["pair.webp", "assembled-front.webp", "assembled-rear.webp", "holder.webp", "clip.webp"],
   "renderLabels": ["Both parts", "Assembled · Front", "Assembled · Rear", "Phone holder", "Car clip"],
   "renderAlts": [

@@ -65,14 +65,19 @@ select('#bio').onclick = () => {
   browse.append(icon('down'));
   browse.onclick = () => dialog.close();
   info.append(element('p', '', 'I’m Stelios. SK Prints is where I share my custom 3D prints, from practical parts for everyday use to experiments with texture and form.'),
-    element('p', '', 'Open a project to see its renders, read the design notes, and download the available model files.'), browse);
+    element('p', '', 'Open a project to see its gallery, read the design notes, and download the available model files.'), browse);
 };
 
-function renderImage(project, i) {
-  const image = element('img');
-  image.src = project.path + 'renders/' + encodeURIComponent(project.renders[i]);
-  image.alt = '';
-  return image;
+function galleryImages(project) {
+  const photos = (project.photos || []).map(photo => ({
+    ...photo, src: project.path + 'photos/' + encodeURIComponent(photo.file)
+  }));
+  const renders = project.renders.map((file, i) => ({
+    src: project.path + 'renders/' + encodeURIComponent(file),
+    label: project.renderLabels?.[i] || 'Render ' + (i+1),
+    alt: project.renderAlts?.[i] || project.title + ', view ' + (i+1)
+  }));
+  return [...photos, ...renders];
 }
 function shareButton() {
   const button = element('button', 'share');
@@ -119,36 +124,38 @@ function syncProject() {
 
 function openProject(project) {
   const media = element('div', 'media');
-  const picture = renderImage(project, 0);
-  const alt = i => project.renderAlts?.[i] || project.title + ', view ' + (i+1);
+  const images = galleryImages(project);
+  const picture = element('img');
   const full = element('a','full');
   full.target = '_blank';
   full.rel = 'noopener';
   const caption = element('span','render-label');
-  const label = i => project.renderLabels?.[i] || 'View ' + (i+1);
-  function showRender(i, url) {
-    picture.src = full.href = url;
-    picture.alt = alt(i);
-    caption.textContent = label(i);
-    full.setAttribute('aria-label', label(i) + ' — Open full-size render in a new tab');
+  function showImage({src, alt, label}) {
+    picture.src = full.href = src;
+    picture.alt = alt;
+    caption.textContent = label;
+    full.setAttribute('aria-label', label + ' — Open full-size image in a new tab');
+    full.setAttribute('aria-description', alt);
   }
-  showRender(0,picture.src);
+  showImage(images[0]);
   full.append(picture);
   const bar = element('span','render-bar');
   bar.append(caption, icon('out'));
   full.append(bar);
   media.append(full);
-  if (project.renders.length > 1) {
+  if (images.length > 1) {
     const angles = element('div', 'angles');
     angles.setAttribute('role', 'group');
-    angles.setAttribute('aria-label', 'Render gallery');
-    project.renders.forEach((file, i) => {
+    angles.setAttribute('aria-label', 'Project gallery');
+    images.forEach((image, i) => {
       const button = element('button');
-      const thumbnail = renderImage(project, i);
+      const thumbnail = element('img');
+      thumbnail.src = image.src;
+      thumbnail.alt = '';
       button.append(thumbnail);
-      button.setAttribute('aria-label', 'View render ' + (i+1) + ' — ' + label(i));
+      button.setAttribute('aria-label', 'View image ' + (i+1) + ' — ' + image.label);
       button.onclick = () => {
-        showRender(i, thumbnail.src);
+        showImage(image);
         choose(angles.children, button);
       };
       angles.append(button);
@@ -202,7 +209,9 @@ function card(project, featured) {
   button.href = '#project/' + encodeURIComponent(project.id);
   button.setAttribute('aria-haspopup','dialog');
   const visual = element('span','visual');
-  const image = renderImage(project, 0);
+  const image = element('img');
+  image.src = project.path + 'renders/' + encodeURIComponent(project.renders[0]);
+  image.alt = '';
   image.loading = 'lazy';
   image.decoding = 'async';
   visual.append(image);
@@ -236,7 +245,7 @@ async function init() {
   const ids = await json('projects/index.json?v=5');
   const projects = await Promise.all(ids.map(async id => {
     const path = 'projects/' + encodeURIComponent(id) + '/';
-    return { ...await json(path + 'project.json'), id, path };
+    return { ...await json(path + 'project.json?v=2'), id, path };
   }));
   select('.controls').hidden = projects.length < 2;
   for (const project of projects) routes.set('#project/' + encodeURIComponent(project.id), project);

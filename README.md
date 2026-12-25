@@ -35,7 +35,7 @@ Add the identifier to `projects/index.json` in display order. Use this structure
 }
 ```
 
-The first render is the gallery cover. At least one render is required. Notes and dimensions are optional. An empty files array omits the download links. All committed files are public, including any files without download links. Keep private source files out of the repository.
+The first render is the gallery cover. For in-use photos, save the images in the project’s `photos/` folder and add a `photos` array of objects with `file`, `label`, and `alt` fields. The project dialog shows these photos before the renders. At least one render is required. Notes and dimensions are optional. An empty files array omits the download links. All committed files are public, including any files without download links. Keep private source files out of the repository.
 
 With one project, the gallery uses a full-width feature. Multiple projects automatically enable grid and list views. For multi-part models, put the complete download first in `files`. Use a matching `fileLabels` array to give each variant a clear name. An optional `status` field displays prototype or testing information below the print notes.
 
