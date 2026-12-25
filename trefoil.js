@@ -6,7 +6,7 @@ const unit = a => a.map(x => x / Math.hypot(...a));
 const center = t => [sin(t)+2*sin(t*2), cos(t)-2*cos(t*2), -1.05*sin(t*3)];
 const tangent = t => unit([cos(t)+4*cos(2*t), -sin(t)+4*sin(t*2), -3.15*cos(3*t)]);
 function trefoil() {
-  const count=225, n=count*8, sides=72;
+  const count=58, n=count*20, sides=120;
   const vertices=new Float32Array(n*sides*7);
   const indices=new Uint32Array(n*sides*6);
   const samples=Array.from({length:90},(_,i)=>center(i*TAU/90));
@@ -15,12 +15,12 @@ function trefoil() {
     const t=i*TAU/n, c=center(t), d=tangent(t);
     const u=unit(cross(d,[0,0,1])), v=cross(d,u);
     const phase=t*count;
-    const r=.716+.038*cos(phase);
+    const r=.763+.020*cos(phase);
     for(let j=0;j<sides;j++) {
       const a=TAU*j/sides;
       const normal=u.map((x,k)=>x*cos(a)+v[k]*sin(a));
       const pos=normal.map((x,k)=>c[k]+r*x);
-      const rib=unit(normal.map((x,k)=>x+1.32*sin(phase)*d[k]));
+      const rib=unit(normal.map((x,k)=>x+.228*sin(phase)*d[k]));
       // Approximate occlusion by integrating over the central curve.
       let occ=0;
       for(const s of samples) {
@@ -29,7 +29,7 @@ function trefoil() {
         if(diff>0) occ+=diff/Math.pow(x*x+y*y+z*z,1.65);
       }
       vertices.set(pos,p);vertices.set(rib,p+3);
-      vertices[p+6]=Math.exp(-.18*occ)*(.89+.11*cos(phase)); p+=7;
+      vertices[p+6]=Math.exp(-.18*occ)*(.972+.028*cos(phase)); p+=7;
       const k=i*sides+j, l=i*sides+(j+1)%sides;
       const b=(k+sides)%(n*sides), e=(l+sides)%(n*sides);
       indices.set([k,l,b,b,l,e],q);q+=6;
