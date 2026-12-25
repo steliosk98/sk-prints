@@ -47,7 +47,7 @@ nav>a:not(.github):hover,nav>button:hover,footer a:hover{color:var(--orange)}
 .intro:before{content:"";position:absolute;inset:0;background-image:linear-gradient(to right,#f1f5ff10 1px,transparent 1px),linear-gradient(to bottom,#f1f5ff10 1px,transparent 1px);background-size:44px 44px;background-position:50% 50%;mask-image:linear-gradient(90deg,transparent 22%,black 65%,#0009)}
 .hero{position:relative;min-height:clamp(515px,43vw,658px);align-items:stretch}
 .copy{flex:none;width:51%;align-self:center;padding:44px 0}
-.eyebrow,.guide,.tag,.category{font:var(--mono);letter-spacing:1.45px;text-transform:uppercase;display:flex;align-items:center;gap:12px}
+.eyebrow,.guide,.category{font:var(--mono);letter-spacing:1.45px;text-transform:uppercase;display:flex;align-items:center;gap:12px}
 .eyebrow{font-size:13px}
 .eyebrow i{width:31px;height:14px;transform:skewX(-25deg);background:repeating-linear-gradient(90deg,var(--orange) 0 5px,transparent 5px 9px);margin-left:3px}
 h1,h2,h3,p{margin:0}
@@ -102,17 +102,25 @@ h2{display:flex;align-items:center;gap:13px;font-size:clamp(34px,3.05vw,48px);fo
 .visual img{width:100%;height:100%;object-fit:cover;transition:transform .25s ease-out}
 .card:is(:hover,:focus-visible) .visual{border-color:var(--orange)}
 .card:is(:hover,:focus-visible) img{transform:scale(1.04)}
-.tag{position:absolute;top:17px;left:17px;background:#111317ec;padding:6px 9px;font-size:11px;letter-spacing:1px;border-radius:5px}
 .caption{display:flex;align-items:center;justify-content:space-between;padding-top:18px}
 .caption strong{font-size:1.5rem;font-weight:660;letter-spacing:-.04em}
 .formats{border-left:1px solid var(--border);padding-left:12px}
 .category{font-size:12px;color:var(--muted);margin-top:7px;letter-spacing:.8px}
 .caption>svg{margin:0 4px 0 8px;flex-shrink:0;transition:color .2s,transform .2s}
 .card:hover .caption>svg{color:var(--orange);transform:translate(2px,-2px)}
+[hidden]{display:none!important}
+.featured{grid-column:1/-1;display:grid;grid-template-columns:1.13fr 1fr;align-items:center;background:var(--paper);border:1px solid var(--line);overflow:hidden;transition:border-color .2s}
+.featured .visual{aspect-ratio:1.48;border-radius:0;border:0}
+.featured .caption{padding:clamp(24px,4vw,62px);flex-direction:column;align-items:flex-start;gap:16px}
+.featured .category{color:var(--accent-hover);margin:0}
+.featured strong{font-size:clamp(1.8rem,3vw,2.875rem);letter-spacing:-.04em;line-height:1.04}
+.summary{font-weight:420;line-height:1.55;color:var(--body)}
+.details{display:flex;align-items:center;gap:12px;font-weight:600;margin-top:8px}
+.details svg{width:17px;color:var(--orange)}
+.featured:hover{border-color:var(--orange)}
 #cards.list{display:block}
 .list .card{padding:16px 0;border-top:1px solid var(--line);display:flex;gap:22px}
 .list .visual{width:135px;flex:none;border-radius:10px}
-.list .tag{font-size:8px;top:6px;left:6px;padding:3px 5px}
 .list .caption{padding:0;flex:1}
 footer{border-top:1px solid var(--line);height:100px;font-size:14px;color:var(--muted)}
 footer a{gap:9px}
@@ -132,6 +140,12 @@ dialog::backdrop{background:#030508b8;backdrop-filter:blur(6px)}
 .size strong{font:500 .9rem Plex,monospace;color:var(--ink)}
 .actions{display:flex;gap:10px;margin-top:24px;flex-wrap:wrap}
 .actions .primary{margin:0;min-height:48px;max-width:100%;padding:10px 18px;gap:12px}
+.actions.variants{display:grid;grid-template-columns:minmax(0,1fr) 48px;gap:8px}
+.variants .share{grid-column:2;grid-row:1}
+.variants .part{grid-column:1/-1;min-height:44px;border:1px solid var(--border);border-radius:9px;padding:8px 16px;gap:12px}
+.part:hover{background:var(--hover)}
+.format{font:var(--mono);letter-spacing:.06em;margin-left:auto}
+.part .format{color:var(--muted)}
 .actions svg{flex:none}
 .share{position:relative;width:48px;height:48px;border:1px solid var(--border);border-radius:9px}
 .copied{position:absolute;bottom:calc(100% + 6px);right:0;white-space:nowrap;background:var(--ink);color:var(--base);padding:6px 10px;font-size:.875rem;border-radius:6px}
@@ -145,7 +159,7 @@ dialog::backdrop{background:#030508b8;backdrop-filter:blur(6px)}
 dialog.bio{width:min(540px,92%)}
 @media(max-width:1050px){
   .wrap{width:90%}.hero{min-height:500px}.copy p{max-width:95%}.object{width:min(84cqh,99cqw)}
-  #cards{gap:26px 15px}.caption strong{font-size:20px}.tag{top:12px;left:12px}
+  #cards{gap:26px 15px}.caption strong{font-size:20px}
   .info{padding:60px 28px 30px}.media{width:48%}
   .guide{display:none}
 }
@@ -170,6 +184,9 @@ dialog.bio{width:min(540px,92%)}
   .views{position:absolute;right:0;top:-2px}.views:before{display:none}
   #filters{margin-top:18px}#filters button{font-size:14px;padding:0 13px}
   #cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .featured{grid-template-columns:1fr}
+  .featured .caption{padding:24px;gap:12px}
+  .featured .visual{aspect-ratio:1.32}
   #content{display:block}.media{width:100%}
   .info{padding:22px 22px 30px}
   .info h2{margin:8px 0 12px}
@@ -191,7 +208,12 @@ dialog.bio{width:min(540px,92%)}
   h1{font-size:15.5vw}
   .info{padding-inline:16px}
   .actions .primary{padding:10px 12px;gap:7px}
+  .variants .primary .format{display:none}
 }
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}*{transition:none!important}.card:hover img,.card:focus-visible img,.primary:hover svg,.card:hover .caption>svg{transform:none}
 }
+.upcoming{grid-column:1/-1;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:clamp(24px,4vw,48px)}
+.upcoming .category{color:var(--accent-hover);margin:0}
+.upcoming h3{margin:12px 0;font-size:clamp(1.6rem,3vw,2.4rem);letter-spacing:-.04em}
+.upcoming p{max-width:52ch}

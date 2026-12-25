@@ -151,7 +151,7 @@ function openProject(project) {
     choose(angles.children, angles.firstChild);
     media.append(angles);
   }
-  const info = showDialog(project.title, (project.sample ? 'Sample / ' : '') + project.category, media);
+  const info = showDialog(project.title, project.category, media);
   info.append(element('p','',project.description));
   if (project.dimensions) {
     const size = element('div','size');
@@ -160,9 +160,13 @@ function openProject(project) {
   }
   const actions = element('div','actions');
   info.append(actions);
-  project.files.forEach(file => {
-    const label = project.files.length === 1 ? 'Download ' + file.split('.').pop().toUpperCase() : file;
-    const link = element('a', 'primary', label);
+  if (project.files.length > 1) actions.classList.add('variants');
+  project.files.forEach((file, i) => {
+    const format = file.split('.').pop().toUpperCase();
+    const label = project.fileLabels?.[i] || (project.files.length === 1 ? 'Download ' + format : file);
+    const link = element('a', i === 0 ? 'primary' : 'part', label);
+    if (project.fileLabels?.[i]) link.append(element('span','format',format));
+    link.setAttribute('aria-label', [label.startsWith('Download') ? '' : 'Download', label, project.fileLabels?.[i] ? format : ''].join(' ').trim());
     link.append(icon('file'));
     link.href = project.path + 'models/' + encodeURIComponent(file);
     link.download = file;
@@ -170,9 +174,9 @@ function openProject(project) {
   });
   actions.append(shareButton());
   if (project.notes) info.append(element('h3','','Print notes'),element('p','',project.notes));
-  if (project.sample) info.append(element('small', '', 'Sample design · Not physically test-printed'));
+  if (project.status) info.append(element('small', '', project.status));
 }
-function card(project) {
+function card(project, featured) {
   const button = element('a','card');
   button.href = '#project/' + encodeURIComponent(project.id);
   button.setAttribute('aria-haspopup','dialog');
@@ -181,14 +185,18 @@ function card(project) {
   image.loading = 'lazy';
   image.decoding = 'async';
   visual.append(image);
-  if (project.sample) visual.append(element('span','tag','Sample'));
   const caption = element('span','caption');
   const name = element('span');
   const meta = element('span','category', project.category);
   const formats = new Set(project.files.map(file => file.split('.').pop().toUpperCase()));
   if (formats.size) meta.append(element('span','formats', [...formats].join(' / ')));
   name.append(element('strong','',project.title),meta);
-  caption.append(name,icon('out'));
+  if (featured) {
+    button.classList.add('featured');
+    const more = element('span','details','View project');
+    more.append(icon('out'));
+    caption.append(meta, name, element('span','summary',project.description), more);
+  } else caption.append(name,icon('out'));
   button.append(visual,caption);
   button.onclick = event => {
     if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
@@ -205,12 +213,11 @@ async function json(path) {
 }
 async function init() {
   const ids = await json('projects/index.json');
-  const entries = await Promise.all(ids.map(async id => {
+  const projects = await Promise.all(ids.map(async id => {
     const path = 'projects/' + encodeURIComponent(id) + '/';
     return { ...await json(path + 'project.json'), id, path };
   }));
-  const originals = entries.filter(p => !p.sample);
-  const projects = originals.length ? originals : entries;
+  select('.controls').hidden = projects.length < 2;
   for (const project of projects) routes.set('#project/' + encodeURIComponent(project.id), project);
   const categories = new Set(projects.map(p => p.category));
   for (const category of ['All', ...categories]) {
@@ -220,11 +227,18 @@ async function init() {
       const visible = projects.filter(p => category === 'All' || p.category === category);
       select('#count').textContent = String(visible.length).padStart(2,'0');
       select('#results').textContent = category + ' · ' + visible.length + (visible.length === 1 ? ' project' : ' projects');
-      cards.replaceChildren(...visible.map(card));
+      cards.replaceChildren(...visible.map(project => card(project, projects.length === 1)));
+      if (!visible.length) {
+        const placeholder = element('div','upcoming');
+        placeholder.append(element('span','category','In progress'),element('h3','','Yaris phone holder'),
+          element('p','','A two-piece mount with a twist-lock connection between the phone cradle and dashboard clip.'));
+        cards.append(placeholder);
+      }
     };
     filters.append(button);
   }
   filters.firstChild.click();
+  filters.hidden = categories.size < 2;
   addEventListener('hashchange', syncProject);
   syncProject();
   if (location.hash === '#projects') select('#projects').scrollIntoView({behavior:'instant'});
