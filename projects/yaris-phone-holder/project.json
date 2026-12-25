@@ -1,0 +1,21 @@
+{
+  "title": "Yaris V4 Phone Holder",
+  "category": "Automotive",
+  "description": "A dual-slot cradle for folded and unfolded phones. A 45° twist locks it onto the dashboard clip of a right-hand-drive Toyota Yaris.",
+  "dimensions": "183 × 116.5 × 80 mm",
+  "dimensionLabel": "Assembled",
+  "notes": "Print at 100% in the supplied orientations. For PETG, start with 0.20 mm layers and gyroid infill. Use 6 walls and 60% infill for the sideways clip, and 4 walls and 20% infill for the upright cradle.",
+  "assembly": "Align the three tabs on the clip with the socket on the back of the cradle. Push the parts together, turn the cradle 45° clockwise as viewed from the front, then pull it gently forward to seat the tabs.",
+  "status": "V4 prototype · Dashboard fit and twist-lock retention still need physical testing.",
+  "renders": ["pair.webp", "assembled-front.webp", "assembled-rear.webp", "holder.webp", "clip.webp"],
+  "renderLabels": ["Both parts", "Assembled · Front", "Assembled · Rear", "Phone holder", "Car clip"],
+  "renderAlts": [
+    "Graphite phone cradle with the separate orange dashboard clip on its side.",
+    "Front three-quarter view of the cradle with the orange clip locked behind it.",
+    "Rear view of the dashboard clip seated in the cradle’s circular socket.",
+    "The cradle’s narrow inner slot, wide outer slot, and cable openings.",
+    "The dashboard clip with three locking tabs and two hooked arms."
+  ],
+  "files": ["Yaris_V4_RHD_Twist_Lock.3mf", "Yaris_V4_RHD_Twist_Lock_Phone_Holder.3mf", "Yaris_V4_RHD_Twist_Lock_Car_Clip.3mf"],
+  "fileLabels": ["Both parts", "Phone holder", "Car clip"]
+}

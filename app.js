@@ -121,8 +121,23 @@ function openProject(project) {
   const media = element('div', 'media');
   const picture = renderImage(project, 0);
   const alt = i => project.renderAlts?.[i] || project.title + ', view ' + (i+1);
-  picture.alt = alt(0);
-  media.append(picture);
+  const full = element('a','full');
+  full.target = '_blank';
+  full.rel = 'noopener';
+  const caption = element('span','render-label');
+  const label = i => project.renderLabels?.[i] || 'View ' + (i+1);
+  function showRender(i, url) {
+    picture.src = full.href = url;
+    picture.alt = alt(i);
+    caption.textContent = label(i);
+    full.setAttribute('aria-label', label(i) + ' — Open full-size render in a new tab');
+  }
+  showRender(0,picture.src);
+  full.append(picture);
+  const bar = element('span','render-bar');
+  bar.append(caption, icon('out'));
+  full.append(bar);
+  media.append(full);
   if (project.renders.length > 1) {
     const angles = element('div', 'angles');
     angles.setAttribute('role', 'group');
@@ -131,10 +146,9 @@ function openProject(project) {
       const button = element('button');
       const thumbnail = renderImage(project, i);
       button.append(thumbnail);
-      button.setAttribute('aria-label', 'View render ' + (i+1));
+      button.setAttribute('aria-label', 'View render ' + (i+1) + ' — ' + label(i));
       button.onclick = () => {
-        picture.src = thumbnail.src;
-        picture.alt = alt(i);
+        showRender(i, thumbnail.src);
         choose(angles.children, button);
       };
       angles.append(button);
@@ -155,10 +169,12 @@ function openProject(project) {
   info.append(element('p','',project.description));
   if (project.dimensions) {
     const size = element('div','size');
-    size.append(element('span','','Dimensions'),element('strong','',project.dimensions));
+    size.append(element('span','',project.dimensionLabel || 'Dimensions'),element('strong','',project.dimensions));
     info.append(size);
   }
   const actions = element('div','actions');
+  actions.setAttribute('role','group');
+  actions.setAttribute('aria-label','Downloads and sharing');
   info.append(actions);
   if (project.files.length > 1) actions.classList.add('variants');
   project.files.forEach((file, i) => {
@@ -166,7 +182,7 @@ function openProject(project) {
     const label = project.fileLabels?.[i] || (project.files.length === 1 ? 'Download ' + format : file);
     const link = element('a', i === 0 ? 'primary' : 'part', label);
     if (project.fileLabels?.[i]) link.append(element('span','format',format));
-    link.setAttribute('aria-label', [label.startsWith('Download') ? '' : 'Download', label, project.fileLabels?.[i] ? format : ''].join(' ').trim());
+    if (!label.startsWith('Download')) link.prepend(element('span','sr-only','Download '));
     link.append(icon('file'));
     link.href = project.path + 'models/' + encodeURIComponent(file);
     link.download = file;
@@ -174,6 +190,11 @@ function openProject(project) {
   });
   actions.append(shareButton());
   if (project.notes) info.append(element('h3','','Print notes'),element('p','',project.notes));
+  if (project.assembly) {
+    const assembly = element('details','assembly');
+    assembly.append(element('summary','','Assembly'),element('p','',project.assembly));
+    info.append(assembly);
+  }
   if (project.status) info.append(element('small', '', project.status));
 }
 function card(project, featured) {
@@ -212,7 +233,7 @@ async function json(path) {
   return response.json();
 }
 async function init() {
-  const ids = await json('projects/index.json');
+  const ids = await json('projects/index.json?v=5');
   const projects = await Promise.all(ids.map(async id => {
     const path = 'projects/' + encodeURIComponent(id) + '/';
     return { ...await json(path + 'project.json'), id, path };
@@ -230,8 +251,7 @@ async function init() {
       cards.replaceChildren(...visible.map(project => card(project, projects.length === 1)));
       if (!visible.length) {
         const placeholder = element('div','upcoming');
-        placeholder.append(element('span','category','In progress'),element('h3','','Yaris phone holder'),
-          element('p','','A two-piece mount with a twist-lock connection between the phone cradle and dashboard clip.'));
+        placeholder.append(element('span','category','In progress'),element('h3','','New projects coming soon'));
         cards.append(placeholder);
       }
     };
