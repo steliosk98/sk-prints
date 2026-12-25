@@ -1,0 +1,46 @@
+# SK Prints
+
+[Visit the portfolio](https://steliosk98.github.io/)
+
+Stelios Kiliaris’s custom 3D printing portfolio. GitHub Pages serves the root of `main`. The site uses static HTML, CSS, JavaScript and locally hosted fonts. The interactive trefoil is drawn in WebGL 2 and has a static fallback.
+
+## Adding projects
+
+Keep each project in its own folder under `projects/`. The folder name is a lowercase identifier with hyphens.
+
+```text
+projects/
+  index.json
+  example-project/
+    project.json
+    models/
+      part.stl
+      assembly.3mf
+    renders/
+      cover.webp
+      side.webp
+```
+
+Add the identifier to `projects/index.json` in display order. Use this structure for the project's `project.json` file.
+
+```json
+{
+  "title": "Project title",
+  "category": "Functional",
+  "description": "What the project does and why it was designed.",
+  "notes": "Material, orientation and build notes, if known.",
+  "dimensions": "Width × depth × height in mm",
+  "renders": ["cover.webp", "side.webp"],
+  "files": ["part.stl", "assembly.3mf"]
+}
+```
+
+The first render is the gallery cover. At least one render is required. Notes and dimensions are optional. An empty files array omits the download links. All committed files are public, including any files without download links. Keep private source files out of the repository.
+
+The three launch examples are marked with `"sample": true`. They appear only when there are no original projects in the index. They are illustrative designs with simulated renders and have not been physically test-printed.
+
+## Preview and publish
+
+Run `python3 -m http.server 8000 --bind 127.0.0.1` from the repository and visit [the local preview](http://127.0.0.1:8000/). Check both mobile and desktop layouts, project details, renders and downloads. Push changes to `main` to deploy and verify the live site.
+
+Inter and IBM Plex Mono are distributed under their respective licenses in `assets/fonts/`.

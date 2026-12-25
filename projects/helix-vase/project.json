@@ -1,0 +1,10 @@
+{
+  "title": "Helix Vase",
+  "category": "Decorative",
+  "sample": true,
+  "description": "Thirty-two spiral ribs wrap around a hollow body that narrows at the neck. The opening is sized for a small bunch of dried stems.",
+  "notes": "Print upright on the flat base. The model includes an inner wall and a solid floor. Use normal slicing mode and keep the vase dry.",
+  "dimensions": "96 × 96 × 110 mm",
+  "renders": ["cover.webp", "detail.webp"],
+  "files": ["helix-vase.stl"]
+}

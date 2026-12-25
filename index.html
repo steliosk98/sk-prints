@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SK Prints — Custom 3D Prints by Stelios Kiliaris</title>
+  <meta name="description" content="Explore Stelios Kiliaris’s collection of 3D printing projects, with renders, design notes, and downloadable model files.">
+  <meta name="theme-color" content="#f8f8f6">
+  <link rel="icon" href="assets/mark.svg">
+  <link rel="preload" href="assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="app.js"></script>
+  <script defer src="viewer.js"></script>
+</head>
+<body id="top">
+  <svg class="icons" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+    <symbol id="down" viewBox="0 0 24 24"><path d="M12 3v17m-7-7 7 7 7-7"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14m0-14L5 19"/></symbol>
+    <symbol id="file" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></symbol>
+    <symbol id="github" viewBox="0 0 24 24"><path stroke="none" fill="currentColor" d="M12 .7a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2.22c-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.72.08-.7.08-.7 1.16.08 1.77 1.2 1.77 1.2 1.03 1.76 2.7 1.25 3.36.96.1-.74.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.59.24 2.76.12 3.05.74.8 1.18 1.83 1.18 3.09 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14v3.21c0 .31.21.67.79.56A11.5 11.5 0 0 0 12 .7Z"/></symbol>
+  </svg>
+  <header>
+    <div class="wrap bar">
+      <a class="brand" href="#top"><img src="assets/mark.svg" width="38" height="40" alt="">SK Prints</a>
+      <nav aria-label="Main">
+        <a href="#projects">Projects</a>
+        <button id="bio">About</button>
+        <a class="github" href="https://github.com/steliosk98" target="_blank" rel="noopener" aria-label="GitHub profile (opens in new tab)"><svg><use href="#github"/></svg><span>GitHub</span><svg><use href="#out"/></svg></a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <section class="intro">
+      <div class="wrap hero">
+        <div class="copy">
+          <div class="eyebrow"><i></i>Stelios Kiliaris</div>
+          <h1>Custom 3D<br>Prints<span>.</span></h1>
+          <p>A collection of my 3D printing projects, with renders, design notes, and downloadable files.</p>
+          <a class="primary" href="#projects">Explore projects <svg><use href="#down"/></svg></a>
+        </div>
+        <div class="stage">
+          <div class="marks" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+          <div class="object">
+            <img class="poster" src="assets/knot.webp" alt="A ribbed orange trefoil knot">
+            <canvas id="knot" role="img" aria-label="Orange trefoil knot. Drag or use arrow keys to rotate. Press Home to reset."></canvas>
+          </div>
+          <div class="guide">
+            <svg viewBox="0 0 24 24"><path d="M4.6 15.7C2.9 14.8 2 13.6 2 12.4c0-2.8 4.5-5.1 10-5.1s10 2.3 10 5.1-4.5 5.1-10 5.1H8.5m3-3.1-3.3 3.1 3.3 3.1"/><path d="M12 3v8" stroke-dasharray="1 3"/></svg>
+            Drag to rotate
+          </div>
+          <button id="reset" title="Reset rotation" aria-label="Reset rotation"><svg viewBox="0 0 24 24"><path d="M4 11a8 8 0 1 1 2.3 6.7M4 4v7h7"/></svg></button>
+        </div>
+      </div>
+    </section>
+    <section id="projects" class="wrap">
+      <div class="toolbar">
+        <h2>Projects <span id="count" aria-live="polite"></span></h2>
+        <div class="controls">
+          <div id="filters" role="group" aria-label="Filter by category"></div>
+          <div class="views" role="group" aria-label="Project layout">
+            <button aria-pressed="true" aria-label="Grid view" title="Grid view"><svg viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M2 2h8.5v8.5H2zm11.5 0H22v8.5h-8.5zM2 13.5h8.5V22H2zm11.5 0H22V22h-8.5z"/></svg></button>
+            <button aria-pressed="false" aria-label="List view" title="List view"><svg viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h18"/></svg></button>
+          </div>
+        </div>
+      </div>
+      <div id="cards"></div>
+      <noscript>Enable JavaScript to view project files.</noscript>
+    </section>
+  </main>
+  <footer class="wrap"><span>© 2026 Stelios Kiliaris</span><a href="#top">Back to top <svg><use href="#down"/></svg></a></footer>
+  <dialog aria-labelledby="modal-title">
+    <button class="dismiss" aria-label="Close"><svg><use href="#close"/></svg></button>
+    <div id="content"></div>
+  </dialog>
+</body>
+</html>
