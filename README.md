@@ -43,4 +43,6 @@ The three launch examples are marked with `"sample": true`. They appear only whe
 
 Run `python3 -m http.server 8000 --bind 127.0.0.1` from the repository and visit [the local preview](http://127.0.0.1:8000/). Check both mobile and desktop layouts, project details, renders and downloads. Push changes to `main` to deploy and verify the live site.
 
-Inter and IBM Plex Mono are distributed under their respective licenses in `assets/fonts/`.
+Archivo, Space Grotesk, and IBM Plex Mono are distributed under their respective licenses in `assets/fonts/`.
+
+Each project has a permanent link in the form `#project/example-project`. Keep its folder name stable after sharing. For accessible image descriptions, include a `renderAlts` array with one description per render, in the same order as `renders`.

@@ -1,44 +1,7 @@
-// A continuous trefoil. The valleys and ridges are part of the mesh.
 const TAU = Math.PI * 2;
 const {sin, cos} = Math;
-const cross = ([x,y,z],[i,j,k]) => [y*k-z*j,z*i-x*k,x*j-y*i];
-const unit = a => a.map(x => x / Math.hypot(...a));
 const center = t => [sin(t)+2*sin(t*2), cos(t)-2*cos(t*2), -1.05*sin(t*3)];
-const tangent = t => unit([cos(t)+4*cos(2*t), -sin(t)+4*sin(t*2), -3.15*cos(3*t)]);
-function trefoil() {
-  const count=225, n=count*8, sides=72;
-  const vertices=new Float32Array(n*sides*7);
-  const indices=new Uint32Array(n*sides*6);
-  const samples=Array.from({length:90},(_,i)=>center(i*TAU/90));
-  let p=0, q=0;
-  for(let i=0;i<n;i++) {
-    const t=i*TAU/n, c=center(t), d=tangent(t);
-    const u=unit(cross(d,[0,0,1])), v=cross(d,u);
-    const phase=t*count;
-    const r=.716+.038*cos(phase);
-    for(let j=0;j<sides;j++) {
-      const a=TAU*j/sides;
-      const normal=u.map((x,k)=>x*cos(a)+v[k]*sin(a));
-      const pos=normal.map((x,k)=>c[k]+r*x);
-      const rib=unit(normal.map((x,k)=>x+1.32*sin(phase)*d[k]));
-      // Approximate occlusion by integrating over the central curve.
-      let occ=0;
-      for(const s of samples) {
-        const x=s[0]-pos[0],y=s[1]-pos[1],z=s[2]-pos[2];
-        const diff=x*normal[0]+y*normal[1]+z*normal[2]+.32;
-        if(diff>0) occ+=diff/Math.pow(x*x+y*y+z*z,1.65);
-      }
-      vertices.set(pos,p);vertices.set(rib,p+3);
-      vertices[p+6]=Math.exp(-.18*occ)*(.89+.11*cos(phase)); p+=7;
-      const k=i*sides+j, l=i*sides+(j+1)%sides;
-      const b=(k+sides)%(n*sides), e=(l+sides)%(n*sides);
-      indices.set([k,l,b,b,l,e],q);q+=6;
-    }
-  }
-  return {vertices,indices};
-}
-
-function initViewer(canvas) {
+async function initViewer(canvas) {
   const gl=canvas.getContext('webgl2',{alpha:true,antialias:true,preserveDrawingBuffer:true});
   if (!gl) return;
   const program=gl.createProgram();
@@ -83,7 +46,11 @@ function initViewer(canvas) {
   gl.linkProgram(program);
   if(!gl.getProgramParameter(program,gl.LINK_STATUS)) throw Error(gl.getProgramInfoLog(program));
   gl.useProgram(program);
-  const {vertices,indices}=trefoil();
+  const worker = new Worker('trefoil.js');
+  const {vertices,indices} = await new Promise((resolve,reject) => {
+    worker.onmessage = event => resolve(event.data);
+    worker.onerror = reject;
+  }).finally(() => worker.terminate());
   gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());
   gl.bufferData(gl.ARRAY_BUFFER,vertices,gl.STATIC_DRAW);
   gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,gl.createBuffer());
@@ -111,7 +78,7 @@ function initViewer(canvas) {
     gl.drawElements(gl.TRIANGLES,indices.length,gl.UNSIGNED_INT,0);
   }
   function resize(){
-    canvas.width=canvas.height=Math.min(1800,Math.round(canvas.clientWidth*Math.max(2,devicePixelRatio)));
+    canvas.width=canvas.height=Math.min(1800,Math.round(canvas.clientWidth*Math.min(2,Math.max(1.5,devicePixelRatio))));
     gl.viewport(0,0,canvas.width,canvas.height);draw();
   }
   resize();
@@ -124,13 +91,25 @@ function initViewer(canvas) {
     drag={id:ev.pointerId,x:ev.clientX,y:ev.clientY};
   });
   canvas.onlostpointercapture=()=>drag=null;
+  let frame;
   canvas.onpointermove=ev=>{
     if(drag?.id!==ev.pointerId)return;
-    y+=(ev.clientX-drag.x)*.012;x+=(ev.clientY-drag.y)*.012;
-    drag.x=ev.clientX;drag.y=ev.clientY;draw();
+    if (!drag.moved && Math.hypot(ev.clientX-drag.x,ev.clientY-drag.y)<4) return;
+    drag.moved=true;
+    y+=(ev.clientX-drag.x)*.012;
+    if (ev.pointerType!=='touch') x+=(ev.clientY-drag.y)*.012;
+    drag.x=ev.clientX;drag.y=ev.clientY;
+    if (!frame) frame=requestAnimationFrame(()=>{frame=0;draw()});
   };
   function reset(){[x,y,z]=start;draw()}
   document.querySelector('#reset').onclick=reset;
+  const steps={left:[0,-.35],right:[0,.35],up:[-.35,0],down:[.35,0]};
+  document.querySelectorAll('[data-turn]').forEach(button=>{
+    button.onclick=()=>{
+      const [dx,dy]=steps[button.dataset.turn];
+      x+=dx; y+=dy; draw();
+    };
+  });
   canvas.tabIndex=0;
   canvas.onkeydown=ev=>{
     if(ev.key==='Home')reset();
@@ -143,4 +122,4 @@ function initViewer(canvas) {
   };
   canvas.onwebglcontextlost=()=>canvas.closest('.stage').classList.remove('interactive');
 }
-initViewer(document.querySelector('#knot'));
+initViewer(document.querySelector('#knot')).catch(error=>console.warn('Using static preview',error));

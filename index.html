@@ -7,13 +7,17 @@
   <meta name="description" content="Explore Stelios Kiliaris’s collection of 3D printing projects, with renders, design notes, and downloadable model files.">
   <meta name="theme-color" content="#121417">
   <link rel="icon" href="assets/mark.svg?v=2">
-  <link rel="preload" href="assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=2">
-  <script defer src="app.js"></script>
-  <script defer src="viewer.js"></script>
+  <link rel="preload" href="assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css?v=3">
+  <script defer src="app.js?v=3"></script>
+  <script defer src="viewer.js?v=3"></script>
 </head>
 <body id="top">
+  <a class="skip" href="#projects">Skip to projects</a>
   <svg class="icons" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="turn" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></symbol>
+    <symbol id="link" viewBox="0 0 24 24"><path d="m9 15 6-6M8 10l-3 3a4.25 4.25 0 0 0 6 6l3-3m-4-8 3-3a4.25 4.25 0 0 1 6 6l-3 3"/></symbol>
+    <symbol id="check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
     <symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
     <symbol id="down" viewBox="0 0 24 24"><path d="M12 3v17m-7-7 7 7 7-7"/></symbol>
     <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14m0-14L5 19"/></symbol>
@@ -25,8 +29,8 @@
       <a class="brand" href="#top"><img src="assets/mark.svg?v=2" width="38" height="40" alt="">SK Prints</a>
       <nav aria-label="Main">
         <a href="#projects">Projects</a>
-        <button id="bio">About</button>
-        <a class="github" href="https://github.com/steliosk98" target="_blank" rel="noopener" aria-label="GitHub profile (opens in new tab)"><svg><use href="#github"/></svg><span>GitHub</span><svg><use href="#out"/></svg></a>
+        <button id="bio" aria-haspopup="dialog">About</button>
+        <a class="github" href="https://github.com/steliosk98" target="_blank" rel="noopener" aria-label="GitHub profile (opens in new tab)"><svg aria-hidden="true"><use href="#github"/></svg><span>GitHub</span><svg aria-hidden="true"><use href="#out"/></svg></a>
       </nav>
     </div>
   </header>
@@ -36,8 +40,8 @@
         <div class="copy">
           <div class="eyebrow"><i></i>Stelios Kiliaris</div>
           <h1>Custom 3D<br>Prints<span>.</span></h1>
-          <p>A collection of my 3D printing projects, with renders, design notes, and downloadable files.</p>
-          <a class="primary" href="#projects">Explore projects <svg><use href="#down"/></svg></a>
+          <p>Explore my 3D printing projects, see each design up close, and download the model files.</p>
+          <a class="primary" href="#projects">Explore projects <svg aria-hidden="true"><use href="#down"/></svg></a>
         </div>
         <div class="stage">
           <div class="marks" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
@@ -45,32 +49,39 @@
             <img class="poster" src="assets/knot.webp" alt="A ribbed orange trefoil knot">
             <canvas id="knot" role="img" aria-label="Orange trefoil knot. Drag or use arrow keys to rotate. Press Home to reset."></canvas>
           </div>
-          <div class="guide">
-            <svg viewBox="0 0 24 24"><path d="M4.6 15.7C2.9 14.8 2 13.6 2 12.4c0-2.8 4.5-5.1 10-5.1s10 2.3 10 5.1-4.5 5.1-10 5.1H8.5m3-3.1-3.3 3.1 3.3 3.1"/><path d="M12 3v8" stroke-dasharray="1 3"/></svg>
+          <div class="orbit" role="group" aria-label="Rotate the 3D model">
+            <span class="guide">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4.6 15.7C2.9 14.8 2 13.6 2 12.4c0-2.8 4.5-5.1 10-5.1s10 2.3 10 5.1-4.5 5.1-10 5.1H8.5m3-3.1-3.3 3.1 3.3 3.1"/><path d="M12 3v8" stroke-dasharray="1 3"/></svg>
             Drag to rotate
+            </span>
+            <button data-turn="left" title="Rotate left" aria-label="Rotate left"><svg aria-hidden="true"><use href="#turn"/></svg></button>
+            <button data-turn="right" title="Rotate right" aria-label="Rotate right"><svg aria-hidden="true"><use href="#turn"/></svg></button>
+            <button data-turn="up" title="Tilt up" aria-label="Tilt up"><svg aria-hidden="true"><use href="#turn"/></svg></button>
+            <button data-turn="down" title="Tilt down" aria-label="Tilt down"><svg aria-hidden="true"><use href="#turn"/></svg></button>
+            <button id="reset" title="Reset rotation" aria-label="Reset rotation"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 11a8 8 0 1 1 2.3 6.7M4 4v7h7"/></svg></button>
           </div>
-          <button id="reset" title="Reset rotation" aria-label="Reset rotation"><svg viewBox="0 0 24 24"><path d="M4 11a8 8 0 1 1 2.3 6.7M4 4v7h7"/></svg></button>
         </div>
       </div>
     </section>
-    <section id="projects" class="wrap">
+    <section id="projects" class="wrap" tabindex="-1" aria-labelledby="gallery-title">
       <div class="toolbar">
-        <h2>Projects <span id="count" aria-live="polite"></span></h2>
+        <h2 id="gallery-title">Projects <span id="count" aria-hidden="true"></span></h2>
+        <span class="sr-only" role="status" id="results"></span>
         <div class="controls">
           <div id="filters" role="group" aria-label="Filter by category"></div>
           <div class="views" role="group" aria-label="Project layout">
-            <button aria-pressed="true" aria-label="Grid view" title="Grid view"><svg viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M2 2h8.5v8.5H2zm11.5 0H22v8.5h-8.5zM2 13.5h8.5V22H2zm11.5 0H22V22h-8.5z"/></svg></button>
-            <button aria-pressed="false" aria-label="List view" title="List view"><svg viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h18"/></svg></button>
+            <button aria-pressed="true" aria-label="Grid view" title="Grid view"><svg aria-hidden="true" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M2 2h8.5v8.5H2zm11.5 0H22v8.5h-8.5zM2 13.5h8.5V22H2zm11.5 0H22V22h-8.5z"/></svg></button>
+            <button aria-pressed="false" aria-label="List view" title="List view"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h18"/></svg></button>
           </div>
         </div>
       </div>
-      <div id="cards"></div>
+      <div id="cards" aria-busy="true"></div>
       <noscript>Enable JavaScript to view project files.</noscript>
     </section>
   </main>
-  <footer class="wrap"><span>© 2026 Stelios Kiliaris</span><a href="#top">Back to top <svg><use href="#down"/></svg></a></footer>
+  <footer class="wrap"><span>© 2026 Stelios Kiliaris</span><a href="#top">Back to top <svg aria-hidden="true"><use href="#down"/></svg></a></footer>
   <dialog aria-labelledby="modal-title">
-    <button class="dismiss" aria-label="Close"><svg><use href="#close"/></svg></button>
+    <button class="dismiss" aria-label="Close"><svg aria-hidden="true"><use href="#close"/></svg></button>
     <div id="content"></div>
   </dialog>
 </body>

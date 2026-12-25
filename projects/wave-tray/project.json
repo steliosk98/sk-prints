@@ -6,5 +6,6 @@
   "notes": "Place the flat base on the print bed. Preview the undersides of the curves in your slicer to check where supports may be needed.",
   "dimensions": "158 × 143 × 31 mm",
   "renders": ["cover.webp", "detail.webp"],
+  "renderAlts": ["Blue shallow tray with a scalloped edge and finely ribbed sides.", "Overhead view of the smooth interior and six rounded lobes."],
   "files": ["wave-tray.stl"]
 }

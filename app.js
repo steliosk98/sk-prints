@@ -1,5 +1,6 @@
 'use strict';
 const select = selector => document.querySelector(selector);
+const homeTitle = document.title;
 const cards = select('#cards');
 const filters = select('#filters');
 const dialog = select('dialog');
@@ -38,12 +39,24 @@ function showDialog(title, label, media) {
   if (media) content.append(media);
   content.append(info);
   dialog.showModal();
-  dialog.scrollTop = 0;
+  content.scrollTop = 0;
   return info;
 }
-select('.dismiss').onclick = () => dialog.close();
+function dismiss() {
+  if (!dialog.dataset.project) return dialog.close();
+  if (history.state?.fromGallery) return history.back();
+  history.replaceState(null, '', '#projects');
+  syncProject();
+  select('#projects').focus({preventScroll:true});
+  select('#projects').scrollIntoView({behavior:'instant'});
+}
+select('.dismiss').onclick = dismiss;
+dialog.oncancel = e => {
+  e.preventDefault();
+  dismiss();
+};
 dialog.onclick = e => {
-  if (e.target === dialog) dialog.close();
+  if (e.target === dialog) dismiss();
 };
 select('#bio').onclick = () => {
   const info = showDialog('Stelios Kiliaris', 'About SK Prints');
@@ -61,13 +74,59 @@ function renderImage(project, i) {
   image.alt = '';
   return image;
 }
+function shareButton() {
+  const button = element('button', 'share');
+  const label = element('span', 'sr-only', 'Copy project link');
+  label.setAttribute('role','status');
+  button.title = 'Copy project link';
+  button.append(icon('link'), label);
+  button.onclick = async () => {
+    const url = location.href;
+    try {
+      await navigator.clipboard.writeText(url);
+      button.firstChild.replaceWith(icon('check'));
+      label.textContent = button.title = 'Link copied';
+      label.className = 'copied';
+      setTimeout(() => {
+        button.firstChild.replaceWith(icon('link'));
+        label.className = 'sr-only';
+        label.textContent = button.title = 'Copy project link';
+      }, 2000);
+    } catch {
+      window.prompt('Copy this project link', url);
+    }
+  };
+  return button;
+}
+
+const routes = new Map();
+function syncProject() {
+  const project = routes.get(location.hash);
+  if (!project) {
+    document.title = homeTitle;
+    if (dialog.dataset.project) {
+      delete dialog.dataset.project;
+      dialog.close();
+    }
+    return;
+  }
+  if (dialog.dataset.project === project.id) return;
+  if (dialog.open) dialog.close();
+  dialog.dataset.project = project.id;
+  document.title = project.title + ' — SK Prints';
+  openProject(project);
+}
+
 function openProject(project) {
   const media = element('div', 'media');
   const picture = renderImage(project, 0);
-  picture.alt = project.title;
+  const alt = i => project.renderAlts?.[i] || project.title + ', view ' + (i+1);
+  picture.alt = alt(0);
   media.append(picture);
   if (project.renders.length > 1) {
     const angles = element('div', 'angles');
+    angles.setAttribute('role', 'group');
+    angles.setAttribute('aria-label', 'Render gallery');
     project.renders.forEach((file, i) => {
       const button = element('button');
       const thumbnail = renderImage(project, i);
@@ -75,39 +134,68 @@ function openProject(project) {
       button.setAttribute('aria-label', 'View render ' + (i+1));
       button.onclick = () => {
         picture.src = thumbnail.src;
-        picture.alt = project.title + ', view ' + (i+1);
+        picture.alt = alt(i);
         choose(angles.children, button);
       };
       angles.append(button);
     });
+    angles.onkeydown = e => {
+      if (!['ArrowLeft', 'ArrowRight'].includes(e.key)) return;
+      e.preventDefault();
+      const next = e.key === 'ArrowLeft'
+        ? e.target.previousElementSibling || angles.lastChild
+        : e.target.nextElementSibling || angles.firstChild;
+      next.focus();
+      next.click();
+    };
     choose(angles.children, angles.firstChild);
     media.append(angles);
   }
   const info = showDialog(project.title, (project.sample ? 'Sample / ' : '') + project.category, media);
   info.append(element('p','',project.description));
-  if (project.notes) info.append(element('p','',project.notes));
-  if (project.dimensions) info.append(element('small','',project.dimensions));
+  if (project.dimensions) {
+    const size = element('div','size');
+    size.append(element('span','','Dimensions'),element('strong','',project.dimensions));
+    info.append(size);
+  }
+  const actions = element('div','actions');
+  info.append(actions);
   project.files.forEach(file => {
     const label = project.files.length === 1 ? 'Download ' + file.split('.').pop().toUpperCase() : file;
     const link = element('a', 'primary', label);
     link.append(icon('file'));
     link.href = project.path + 'models/' + encodeURIComponent(file);
     link.download = file;
-    info.append(link);
+    actions.append(link);
   });
+  actions.append(shareButton());
+  if (project.notes) info.append(element('h3','','Print notes'),element('p','',project.notes));
   if (project.sample) info.append(element('small', '', 'Sample design · Not physically test-printed'));
 }
 function card(project) {
-  const button = element('button','card');
+  const button = element('a','card');
+  button.href = '#project/' + encodeURIComponent(project.id);
+  button.setAttribute('aria-haspopup','dialog');
   const visual = element('span','visual');
-  visual.append(renderImage(project, 0));
+  const image = renderImage(project, 0);
+  image.loading = 'lazy';
+  image.decoding = 'async';
+  visual.append(image);
   if (project.sample) visual.append(element('span','tag','Sample'));
   const caption = element('span','caption');
   const name = element('span');
-  name.append(element('strong','',project.title),element('span','category',project.category));
+  const meta = element('span','category', project.category);
+  const formats = new Set(project.files.map(file => file.split('.').pop().toUpperCase()));
+  if (formats.size) meta.append(element('span','formats', [...formats].join(' / ')));
+  name.append(element('strong','',project.title),meta);
   caption.append(name,icon('out'));
   button.append(visual,caption);
-  button.onclick = () => openProject(project);
+  button.onclick = event => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    history.pushState({fromGallery:true}, '', button.hash);
+    syncProject();
+  };
   return button;
 }
 async function json(path) {
@@ -119,10 +207,11 @@ async function init() {
   const ids = await json('projects/index.json');
   const entries = await Promise.all(ids.map(async id => {
     const path = 'projects/' + encodeURIComponent(id) + '/';
-    return { ...await json(path + 'project.json'), path };
+    return { ...await json(path + 'project.json'), id, path };
   }));
   const originals = entries.filter(p => !p.sample);
   const projects = originals.length ? originals : entries;
+  for (const project of projects) routes.set('#project/' + encodeURIComponent(project.id), project);
   const categories = new Set(projects.map(p => p.category));
   for (const category of ['All', ...categories]) {
     const button = element('button','',category);
@@ -130,13 +219,19 @@ async function init() {
       choose(filters.children,button);
       const visible = projects.filter(p => category === 'All' || p.category === category);
       select('#count').textContent = String(visible.length).padStart(2,'0');
+      select('#results').textContent = category + ' · ' + visible.length + (visible.length === 1 ? ' project' : ' projects');
       cards.replaceChildren(...visible.map(card));
     };
     filters.append(button);
   }
   filters.firstChild.click();
+  addEventListener('hashchange', syncProject);
+  syncProject();
+  if (location.hash === '#projects') select('#projects').scrollIntoView({behavior:'instant'});
 }
 init().catch(error => {
   console.error(error);
-  cards.textContent = 'Could not load projects. Please refresh the page.';
-});
+  const retry = element('button','primary','Retry');
+  retry.onclick = () => location.reload();
+  cards.replaceChildren(element('p','','Could not load projects.'),retry);
+}).finally(() => cards.setAttribute('aria-busy','false'));
