@@ -77,7 +77,7 @@ function galleryImages(project) {
     label: project.renderLabels?.[i] || 'Render ' + (i+1),
     alt: project.renderAlts?.[i] || project.title + ', view ' + (i+1)
   }));
-  return [...photos, ...renders];
+  return [...renders, ...photos];
 }
 function shareButton() {
   const button = element('button', 'share');
