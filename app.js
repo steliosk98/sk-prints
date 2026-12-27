@@ -242,7 +242,7 @@ async function json(path) {
   return response.json();
 }
 async function init() {
-  const ids = await json('projects/index.json?v=5');
+  const ids = await json('projects/index.json?v=6');
   const projects = await Promise.all(ids.map(async id => {
     const path = 'projects/' + encodeURIComponent(id) + '/';
     return { ...await json(path + 'project.json?v=2'), id, path };

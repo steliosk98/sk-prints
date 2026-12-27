@@ -1,0 +1,18 @@
+{
+  "title": "SKÅDIS Skeleton Pegboard V2",
+  "category": "Storage",
+  "description": "A wall-mounted panel for SKÅDIS accessories. An open web connects 61 staggered slots, and four built-in corner standoffs leave 15 mm behind the panel for hooks.",
+  "dimensions": "240 × 240 × 20 mm",
+  "dimensionLabel": "Overall size",
+  "notes": "Print in one piece at 100% scale with the flat face on the bed and the standoffs pointing up. Allow 240 × 240 mm of usable bed space, plus room for any brim or skirt.",
+  "assembly": "Place the standoffs against the wall with the slots vertical. The four mounting holes are 4.6 mm in diameter, spaced 222 mm center to center in both directions.",
+  "renders": ["panel.webp", "front.webp", "back.webp", "mount.webp"],
+  "renderLabels": ["Angled view", "Front view", "Rear view", "Mounting detail"],
+  "renderAlts": [
+    "Angled view of the turquoise square pegboard with an open web of narrow ribs.",
+    "Front of the panel showing staggered vertical slots and a mounting hole in each corner.",
+    "Rear of the panel showing the four raised cylindrical standoffs.",
+    "Close-up of the mounting hole through a corner standoff and the adjoining ribs."
+  ],
+  "files": ["Skadis_240_Web_V2.3mf"]
+}

@@ -95,6 +95,9 @@ h2{display:flex;align-items:center;gap:13px;font-size:clamp(34px,3.05vw,48px);fo
 .views button[aria-pressed=true]{color:var(--orange);background:var(--hover)}
 .views svg{width:19px;height:19px}
 #cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px 23px}
+@media(min-width:761px){
+  #cards:not(:has(>:nth-child(3))){grid-template-columns:repeat(2,minmax(0,1fr))}
+}
 .card{display:block;text-align:left;width:100%;border-radius:12px;overflow-wrap:anywhere}
 #cards[aria-busy=true]{min-height:280px}
 #cards[aria-busy=true]:before{content:"Loading projects…";color:var(--muted)}
@@ -103,7 +106,7 @@ h2{display:flex;align-items:center;gap:13px;font-size:clamp(34px,3.05vw,48px);fo
 .card:is(:hover,:focus-visible) .visual{border-color:var(--orange)}
 .card:is(:hover,:focus-visible) img{transform:scale(1.04)}
 .caption{display:flex;align-items:center;justify-content:space-between;padding-top:18px}
-.caption strong{font-size:1.5rem;font-weight:660;letter-spacing:-.04em}
+.caption strong{display:block;text-wrap:balance;font-size:1.5rem;font-weight:660;letter-spacing:-.04em}
 .formats{border-left:1px solid var(--border);padding-left:12px}
 .category{font-size:12px;color:var(--muted);margin-top:7px;letter-spacing:.8px}
 .caption>svg{margin:0 4px 0 8px;flex-shrink:0;transition:color .2s,transform .2s}
@@ -323,6 +326,10 @@ h1 span{display:inline-block;color:var(--orange)}
   #projects{padding:52px 0}
   .toolbar{margin-bottom:20px}
   .featured .caption{gap:16px;padding:24px}
+}
+@media(max-width:420px){
+  #gallery-title{font-size:calc(22vw - 38px);gap:10px;min-height:44px}
+  .views{top:0;padding-left:0}
 }
 @media(max-width:360px){.brand{font-size:20px}nav{gap:10px;font-size:13px}}
 @media(prefers-reduced-motion:reduce){.brand:hover img{rotate:none}}
