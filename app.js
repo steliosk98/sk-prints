@@ -64,7 +64,7 @@ select('#bio').onclick = () => {
   browse.href = '#projects';
   browse.append(icon('down'));
   browse.onclick = () => dialog.close();
-  info.append(element('p', '', 'I’m Stelios. SK Prints is where I share my custom 3D prints, from practical parts for everyday use to experiments with texture and form.'),
+  info.append(element('p', '', 'I’m Stelios. SK Prints is where I share my own 3D designs and projects by other makers. Each guest design links back to its creator.'),
     element('p', '', 'Open a project to see its gallery, read the design notes, and download the available model files.'), browse);
 };
 
@@ -122,6 +122,21 @@ function syncProject() {
   openProject(project);
 }
 
+function projectCredit(credit) {
+  const row = element('div', 'credit');
+  const source = element('a', '', credit.designer + ' on ' + credit.source);
+  source.href = credit.url;
+  source.append(icon('out'));
+  const license = element('a', '', credit.license);
+  license.href = credit.licenseUrl;
+  for (const link of [source, license]) {
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+  }
+  row.append('Original design by ', source, license);
+  return row;
+}
+
 function openProject(project) {
   const media = element('div', 'media');
   const images = galleryImages(project);
@@ -173,6 +188,7 @@ function openProject(project) {
     media.append(angles);
   }
   const info = showDialog(project.title, project.category, media);
+  if (project.credit) info.append(projectCredit(project.credit));
   info.append(element('p','',project.description));
   if (project.dimensions) {
     const size = element('div','size');
@@ -221,6 +237,7 @@ function card(project, featured) {
   const formats = new Set(project.files.map(file => file.split('.').pop().toUpperCase()));
   if (formats.size) meta.append(element('span','formats', [...formats].join(' / ')));
   name.append(element('strong','',project.title),meta);
+  if (project.credit) name.append(element('span', 'byline', 'Design by ' + project.credit.designer));
   if (featured) {
     button.classList.add('featured');
     const more = element('span','details','View project');
@@ -242,7 +259,7 @@ async function json(path) {
   return response.json();
 }
 async function init() {
-  const ids = await json('projects/index.json?v=6');
+  const ids = await json('projects/index.json?v=7');
   const projects = await Promise.all(ids.map(async id => {
     const path = 'projects/' + encodeURIComponent(id) + '/';
     return { ...await json(path + 'project.json?v=2'), id, path };

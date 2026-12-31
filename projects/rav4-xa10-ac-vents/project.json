@@ -1,0 +1,26 @@
+{
+  "title": "Toyota RAV4 XA10 A/C Vents",
+  "category": "Automotive",
+  "credit": {
+    "designer": "MKS",
+    "source": "MakerWorld",
+    "url": "https://makerworld.com/en/models/3695407-ac-vents-for-toyota-rav4-1997-abs",
+    "license": "CC BY-NC 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc/4.0/"
+  },
+  "description": "Three replacement vents for the left and center openings in the 1997 Toyota RAV4 dashboard. Each vent has four standard blades, a center blade with a slider and a rear link bar.",
+  "dimensions": "80.5 × 47.9 × 25 mm",
+  "dimensionLabel": "Per frame",
+  "notes": "MKS’s Bambu Lab H2C profile uses ABS+, a 0.4 mm nozzle and 0.08 mm layers. Plate 1 holds the frames. Plate 2 holds the blades and link bars. Keep slicer supports off because the parts include breakaway supports.",
+  "assembly": "Remove the brim, tabs and support stands. Snap the five blades into each frame with the slider in the middle, then press the link bar onto the rear pins. The 3MF includes MKS’s illustrated guide.",
+  "status": "SK Prints created the color-coded renders to show how the parts fit together. The original 3MF is unchanged and specifies black filament.",
+  "renders": ["front.webp", "rear.webp", "parts.webp", "trio.webp"],
+  "renderLabels": ["Front view", "Rear linkage", "Parts for one vent", "Complete set"],
+  "renderAlts": [
+    "Graphite vent frame with an orange slider and turquoise blades behind the horizontal grille.",
+    "A lime link bar joins the four turquoise blades and orange center blade at the back of the frame.",
+    "One vent laid out in seven parts with the frame, four regular blades, center blade and link bar separated.",
+    "Three complete dashboard vents with orange sliders, one in front of the other two."
+  ],
+  "files": ["H2C 0.4 - ABS+ 0.08 mm High Quality, 3 vents.3mf"]
+}

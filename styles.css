@@ -135,6 +135,12 @@ dialog::backdrop{background:#030508b8;backdrop-filter:blur(6px)}
 #content{display:flex;max-height:calc(90dvh - 2px);overflow-y:auto;overscroll-behavior:contain}
 .info{padding:44px 36px 36px;flex:1;min-width:0;overflow-wrap:anywhere}
 .info h2{font-size:2.4rem;margin:14px 0 16px;display:block}
+.byline{display:block;color:var(--lav);font-size:.875rem;margin-top:6px}
+.credit{display:flex;align-items:center;flex-wrap:wrap;gap:4px 6px;margin:-5px 0 16px;font-size:.925rem;color:var(--body)}
+.credit a{color:var(--lav);gap:4px;text-decoration:underline;text-underline-offset:3px;min-height:28px}
+.credit a:hover{color:var(--orange)}
+.credit svg{width:14px;height:14px}
+.credit a+a{margin-left:6px}
 .info p+p{margin-top:15px}
 .info h3{margin:24px 0 6px;font-size:1.1rem;letter-spacing:-.025em}
 .info .category{color:var(--accent-hover);padding-right:36px;margin:0}
